@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پلی‌کربنات صنعتی</title>
+
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #1a1c20;
+    --bg-2: #23262b;
+    --steel: #3a3f47;
+    --accent: #ff7a18;
+    --accent-2: #ffb347;
+    --text: #e8eaed;
+    --muted: #9aa0a8;
+    --line: #34383f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26, 28, 32, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--accent);
+  }
+  nav {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+  }
+  .logo {
+    font-size: 22px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo .badge {
+    width: 14px; height: 28px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 3px;
+  }
+  .nav-links { display: flex; gap: 8px; list-style: none; }
+  .nav-links a {
+    color: var(--text); text-decoration: none;
+    padding: 10px 18px; border-radius: 6px; font-size: 15px;
+    transition: all 0.25s; border: 1px solid transparent;
+  }
+  .nav-links a:hover {
+    background: var(--steel); border-color: var(--accent); color: var(--accent-2);
+  }
+
+  .hero {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 80px 20px 0;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 800; margin-bottom: 14px; }
+  .hero p { color: var(--muted); font-size: 18px; }
+  .scroll-hint { margin-top: 30px; color: var(--accent-2); animation: bob 1.6s infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  .roll-scene { height: 260vh; position: relative; }
+  .roll-sticky {
+    position: sticky; top: 0; height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; overflow: hidden;
+  }
+  .sheet-wrap { width: min(90vw, 760px); display: flex; justify-content: center; }
+  .sheet {
+    width: 100%; height: 60px;
+    border-radius: 8px; position: relative;
+    background:
+      repeating-linear-gradient(to bottom,
+        rgba(120,200,255,0.10) 0px, rgba(120,200,255,0.10) 22px,
+        rgba(150,220,255,0.22) 23px, rgba(150,220,255,0.22) 24px),
+      linear-gradient(135deg, rgba(160,220,255,0.18), rgba(90,160,210,0.28));
+    border: 1px solid rgba(170,225,255,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 40px rgba(140,210,255,0.15);
+  }
+  .sheet::before, .sheet::after {
+    content: ""; position: absolute; left: -6px; right: -6px; height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #5a5f68, #2a2d33);
+    box-shadow: 0 0 14px rgba(0,0,0,0.7); z-index: 2;
+  }
+  .sheet::before { top: -10px; }
+  .sheet::after { bottom: -10px; }
+  .sheet-label {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 700; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .roll-caption { margin-top: 36px; color: var(--muted); font-size: 15px; }
+
+  section { max-width: 1100px; margin: 0 auto; padding: 90px 24px; }
+  .section-title {
+    font-size: 30px; font-weight: 800; margin-bottom: 8px;
+    position: relative; padding-right: 16px;
+  }
+  .section-title::before {
+    content: ""; position: absolute; right: 0; top: 6px; bottom: 6px;
+    width: 5px; background: var(--accent); border-radius: 3px;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 40px; }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+  }
+  .product-card {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; transition: all 0.25s;
+  }
+  .product-card:hover {
+    transform: translateY(-6px); border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+  .product-img {
+    height: 200px;
+    background:
+      repeating-linear-gradient(110deg,
+        rgba(120,200,255,0.12) 0px, rgba(120,200,255,0.12) 14px,
+        rgba(150,220,255,0.28) 15px, rgba(150,220,255,0.28) 16px),
+      linear-gradient(135deg, #2c5a78, #173448);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-img span {
+    background: var(--accent); color: #1a1c20; font-weight: 700;
+    padding: 6px 14px; border-radius: 20px; font-size: 13px;
+  }
+  .product-body { padding: 20px; }
+  .product-body h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .product-body .desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .price { font-size: 24px; font-weight: 800; color: var(--accent-2); margin-bottom: 16px; }
+  .price small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .btn {
+    display: block; width: 100%; text-align: center;
+    background: linear-gradient(180deg, var(--accent), #e0660d);
+    color: #fff; border: none; padding: 12px; border-radius: 8px;
+    font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.1); }
+
+  .about-box {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-right: 4px solid var(--accent); border-radius: 10px; padding: 30px;
+  }
+  .about-stats { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 24px; }
+  .stat strong { display: block; font-size: 28px; font-weight: 800; color: var(--accent-2); }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+  }
+  .contact-item {
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 24px; text-align: center;
+  }
+  .contact-item .ico { font-size: 28px; margin-bottom: 10px; }
+  .contact-item h4 { margin-bottom: 6px; font-weight: 700; }
+  .contact-item p { color: var(--muted); direction: ltr; }
+
+  footer {
+    text-align: center; padding: 30px; color: var(--muted);
+    border-top: 1px solid var(--line); font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo"><span class="badge"></span>پلی‌کربنات صنعتی</div>
+      <ul class="nav-links">
+        <li><a href="#products">محصولات</a></li>
+        <li><a href="#about">درباره ما</a></li>
+        <li><a href="#contact">تماس با ما</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>ورق‌های پلی‌کربنات صنعتی</h1>
+    <p>تکنولوژی پیشرفته در شفافیت و مقاومت</p>
+    <div class="scroll-hint">▼ برای باز شدن عمودی ورق اسکرول کنید</div>
+  </div>
+
+  <div class="roll-scene" id="rollScene">
+    <div class="roll-sticky">
+      <div class="sheet-wrap">
+        <div class="sheet" id="sheet">
+          <div class="sheet-label" id="sheetLabel">پلی‌کربنات ۶ میل</div>
+        </div>
+      </div>
+      <div class="roll-caption">ورق پلی‌کربنات باز شده از مرکز</div>
+    </div>
+  </div>
+
+  <section id="products">
+    <h2 class="section-title">محصولات</h2>
+    <p class="section-sub">پیشنهاد ویژه امروز</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img"><span>موجودی محدود</span></div>
+        <div class="product-body">
+          <h3>پلی‌کربنات 6 میل</h3>
+          <p class="desc">مناسب برای نورگیرهای سوله و پوشش‌های گلخانه‌ای با مقاومت فوق‌العاده.</p>
+          <div class="price">9,150,000 <small>تومان</small></div>
+          <button class="btn">ثبت سفارش آنلاین</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
